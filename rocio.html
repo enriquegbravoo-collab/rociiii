@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Rocío</title>
+<style>
+  :root{
+    --rosa-fondo: #f7c9d4;
+    --rosa-fuerte: #e0708a;
+    --rosa-oscuro: #7a2e40;
+    --crema: #f4e3c8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    background: linear-gradient(160deg, #f9d3dc, #f0a8bb 60%, #e88fa8);
+    color: var(--rosa-oscuro);
+    overflow-x: hidden;
+  }
+
+  .pantalla {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 18px;
+    animation: aparecer 0.8s ease;
+  }
+
+  .pantalla.activa {
+    display: flex;
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 3rem);
+    margin: 0 0 10px 0;
+    text-shadow: 1px 1px 0 #fff5f7;
+  }
+
+  .corazon {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    margin-bottom: 25px;
+  }
+
+  /* Botón genérico tipo "haz click" */
+  .boton-click {
+    background: var(--rosa-fuerte);
+    color: white;
+    border: none;
+    padding: 14px 34px;
+    border-radius: 40px;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(122, 46, 64, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .boton-click:hover {
+    background: var(--rosa-oscuro);
+    transform: scale(1.05);
+  }
+
+  /* Pantalla de la imagen */
+  .contenedor-imagen {
+    position: relative;
+    max-width: 90vw;
+    width: 380px;
+    margin: 0 auto 20px auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    border: 6px solid var(--crema);
+  }
+
+  .contenedor-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .texto-sobre-imagen {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65), transparent);
+    color: #fff;
+    padding: 22px 14px 14px 14px;
+    font-size: clamp(0.95rem, 3.6vw, 1.15rem);
+    line-height: 1.4;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+  }
+
+  /* Pantalla de la pregunta */
+  .pregunta {
+    font-size: clamp(1.4rem, 5.5vw, 2.2rem);
+    margin-bottom: 35px;
+    max-width: 500px;
+  }
+
+  .botones-pregunta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .boton-si, .boton-no {
+    border: none;
+    padding: 16px 40px;
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    border-radius: 40px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    transition: transform 0.2s ease;
+  }
+
+  .boton-si {
+    background: #3a7bd5;
+  }
+
+  .boton-no {
+    background: #e64545;
+  }
+
+  .boton-si:hover, .boton-no:hover {
+    transform: scale(1.08);
+  }
+
+  /* Pantalla final del "no" */
+  .mensaje-final {
+    font-size: clamp(1.5rem, 6vw, 2.4rem);
+    max-width: 500px;
+    line-height: 1.5;
+  }
+
+  .estrellitas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+  <!-- PANTALLA 1: bienvenida -->
+  <section id="pantalla1" class="pantalla activa">
+    <div class="corazon">💗</div>
+    <h1>Te amo mucho mi Rocío</h1>
+    <button class="boton-click" onclick="mostrarPantalla('pantalla2')">Haz click</button>
+  </section>
+
+  <!-- PANTALLA 2: imagen con texto -->
+  <section id="pantalla2" class="pantalla">
+    <div class="contenedor-imagen">
+      <img src="rocio.png" alt="Rocío">
+      <!-- Este texto se puede editar directamente aquí en el código -->
+      <div class="texto-sobre-imagen">
+        rocio yo se que no hace mucho empezamos a conocernos realmente
+        pero eres alguien maravillosa, alguien con el que quiero contar en las buenas
+        y en las malas, enserio eres alguien especial, una mujer increible y muy fabulosa
+        hermosa, AAAA no se me pongo nerviosos y tontito cuando te pienso o hablo contigo
+        pero me gustaria estar contigo hasta que los 2 decidamos lo conatrario pq yo de ninguna manera
+        me gustaria terminar esto pero y si termina, que almenos seamos amigos pq no me quiero alejar de ti.✨
+      </div>
+    </div>
+    <button class="boton-click" onclick="mostrarPantalla('pantalla3')">Haz click para continuar</button>
+  </section>
+
+  <!-- PANTALLA 3: la pregunta -->
+  <section id="pantalla3" class="pantalla">
+    <div class="pregunta">Rocío, ¿quieres ser mi polola? 🐰💗</div>
+    <div class="botones-pregunta">
+      <button class="boton-si" onclick="responderSi()">Sí</button>
+      <button class="boton-no" onclick="responderNo()">No</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA 4: si presiona "no" -->
+  <section id="pantalla4" class="pantalla">
+    <div class="mensaje-final">
+      Te amo Rocío 💗<br>
+      y perdón por el susto 🐰
+    </div>
+  </section>
+
+<script>
+  function mostrarPantalla(id) {
+    document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+    document.getElementById(id).classList.add('activa');
+  }
+
+  function responderSi() {
+    window.location.href = "https://youtu.be/pKFd12id5oQ?si=pYBNENIuWkvIMrx3";
+  }
+
+  function responderNo() {
+    mostrarPantalla('pantalla4');
+  }
+</script>
+
+</body>
+</html>
